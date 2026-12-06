@@ -8,6 +8,7 @@ import { ServiceCard } from "../components/ServiceCard";
 import { SkillBadge } from "../components/SkillBadge";
 import { TimelineItem } from "../components/TimelineItem";
 import { WorkWithCard } from "../components/WorkWithCard";
+import { ProjectCard, type Project } from "../components/ProjectCard";
 
 const services = [
   {
@@ -28,11 +29,39 @@ const services = [
   },
 ];
 
+// Keep numbers concrete (time saved, latency cut, docs processed) and drop any
+// client detail you are not allowed to share. `link` is optional.
+// The grid below adapts to 1, 2 or 3+ projects.
+const projects: Project[] = [
+  {
+    title: "RAG Pipeline for Client Automation",
+    context: "Freelance · 2025 – 2026",
+    problem:
+      "Clients needed AI automation that answers from their own documents and data, but the first version of the retrieval pipeline was too slow for production use.",
+    solution:
+      "Built Retrieval-Augmented Generation workflows end to end, from requirements and use-case design to delivery, then redesigned the pipeline with optimised retrieval steps and caching, served through backend services and REST APIs.",
+    outcome: "Cut pipeline processing latency by 25% across production AI deployments.",
+    tech: ["Python", "LLMs", "RAG", "LangChain", "REST APIs", "Azure"],
+  },
+];
+
+const projectGridClass =
+  projects.length === 1
+    ? "max-w-3xl"
+    : projects.length === 2
+      ? "md:grid-cols-2"
+      : "md:grid-cols-2 lg:grid-cols-3";
+
 const timeline = [
   { company: "Deloitte USI", title: "Technology Intern", period: "Jan 2022 – May 2022" },
   { company: "Deloitte USI", title: "Advisory Analyst", period: "Jun 2022 – Dec 2024" },
-  { company: "Microsoft", title: "Software Engineer", period: "Dec 2024 – Aug 2025" },
-  { company: "Freelance AI Engineer", title: "Independent Consultant", period: "Nov 2025 – Present" },
+  { company: "Microsoft", title: "Software Engineer", period: "Dec 2024 – Sep 2025" },
+  { company: "Freelance AI Engineer", title: "Independent Consultant", period: "Nov 2025 – Aug 2026" },
+  {
+    company: "RWTH Aachen University",
+    title: "M.Sc. Management and Engineering (MME-TIME)",
+    period: "Oct 2026 – Mar 2028 (expected)",
+  },
 ];
 
 const skills = [
@@ -64,9 +93,8 @@ export default function Home() {
       <main className="mx-auto max-w-7xl px-6 pb-24 pt-10">
         <motion.section
           id="home"
-          initial="hidden"
-          animate="visible"
-          variants={fadeUp}
+          initial={{ y: 16 }}
+          animate={{ y: 0 }}
           transition={{ duration: 0.7, ease: "easeOut" }}
           className="grid gap-8 lg:grid-cols-[1.35fr_0.9fr] lg:items-start"
         >
@@ -120,8 +148,9 @@ export default function Home() {
                   src="/profile.png"
                   alt="Lakshya Ghiya profile"
                   fill
+                  preload
                   sizes="(max-width: 640px) 70vw, 260px"
-                  className="object-cover object-[center_65%]"
+                  className="translate-y-[8%] object-cover object-top"
                   onError={() => setImageError(true)}
                 />
               )}
@@ -167,6 +196,30 @@ export default function Home() {
           <div className="mt-10 grid gap-6 lg:grid-cols-2">
             {services.map((service) => (
               <ServiceCard key={service.title} title={service.title} items={service.items} />
+            ))}
+          </div>
+        </motion.section>
+
+        <motion.section
+          id="projects"
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.1 }}
+          variants={fadeUp}
+          transition={{ duration: 0.7, delay: 0.15, ease: "easeOut" }}
+          className="mt-24"
+        >
+          <div className="flex flex-col gap-4 sm:items-start">
+            <p className="text-sm uppercase tracking-[0.28em] text-zinc-500">Projects</p>
+            <h2 className="text-3xl font-semibold text-white">Selected work</h2>
+            <p className="max-w-2xl text-base text-zinc-400 sm:text-lg">
+              Systems I have designed and shipped, and what they changed for the people using them.
+            </p>
+          </div>
+
+          <div className={`mt-10 grid gap-6 ${projectGridClass}`}>
+            {projects.map((project, i) => (
+              <ProjectCard key={`${project.title}-${i}`} {...project} />
             ))}
           </div>
         </motion.section>
@@ -248,7 +301,7 @@ export default function Home() {
         >
           <div className="space-y-5">
             <p className="text-sm uppercase tracking-[0.28em] text-zinc-500">Experience</p>
-            <h2 className="text-3xl font-semibold text-white">Career timeline</h2>
+            <h2 className="text-3xl font-semibold text-white">Experience &amp; education</h2>
           </div>
           <div className="mt-10 space-y-8 border-l border-white/10 pl-8">
             {timeline.map((item) => (
@@ -294,7 +347,7 @@ export default function Home() {
           <div className="grid gap-10 lg:grid-cols-[1fr_auto] lg:items-end">
             <div className="space-y-5">
               <p className="text-sm uppercase tracking-[0.28em] text-zinc-500">Contact</p>
-              <h2 className="text-3xl font-semibold text-white">Let's Build Something Together</h2>
+              <h2 className="text-3xl font-semibold text-white">Let&apos;s Build Something Together</h2>
               <p className="max-w-2xl text-base leading-8 text-zinc-400 sm:text-lg">
                 Looking for AI automation, backend engineering, cloud architecture, or intelligent systems development?
               </p>
@@ -307,7 +360,7 @@ export default function Home() {
                 Email Me
               </a>
               <a
-                href="https://www.linkedin.com/in/lakshyaghiya"
+                href="https://www.linkedin.com/in/lakshya-ghiya-598113198"
                 target="_blank"
                 rel="noreferrer"
                 className="inline-flex w-full items-center justify-center rounded-full border border-white/10 bg-transparent px-6 py-3 text-sm font-semibold text-white transition hover:border-white/20 hover:bg-white/5"
@@ -324,10 +377,10 @@ export default function Home() {
           <div className="space-y-2 text-center sm:text-left">
             <p className="text-lg font-semibold text-white">Lakshya Ghiya</p>
             <p>AI Engineer | Backend Systems | Cloud Infrastructure</p>
-            <p className="text-sm text-zinc-500">Jaipur, India</p>
+            <p className="text-sm text-zinc-500">Aachen, Germany</p>
           </div>
           <div className="flex flex-col items-center gap-3 sm:flex-row sm:items-center">
-            <a href="https://www.linkedin.com/in/lakshyaghiya" target="_blank" rel="noreferrer" className="text-sm text-zinc-400 transition hover:text-white">
+            <a href="https://www.linkedin.com/in/lakshya-ghiya-598113198" target="_blank" rel="noreferrer" className="text-sm text-zinc-400 transition hover:text-white">
               LinkedIn
             </a>
             <span className="hidden h-4 w-px bg-white/10 sm:inline-block" />

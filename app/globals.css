@@ -20,6 +20,11 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Keep section headings clear of the sticky nav when jumping to an anchor. */
+section[id] {
+  scroll-margin-top: 5rem;
+}
+
 body {
   min-height: 100vh;
   background: var(--background);
